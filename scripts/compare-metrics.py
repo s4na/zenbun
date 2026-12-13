@@ -6,7 +6,7 @@ with open(sys.argv[1], encoding='utf-8') as f:
 with open(sys.argv[2], encoding='utf-8') as f:
     current = json.load(f)
 print('\n### Comparison with main\n')
-if any(baseline.get(key) != current.get(key) for key in ('documents', 'queries', 'batch_size')):
+if any(baseline.get(key) != current.get(key) for key in ('documents', 'source_document_bytes', 'queries', 'batch_size')):
     print('The main measurement used a different corpus or segment batch size; no direct comparison is available.')
     sys.exit(0)
 print('| Metric | Main | PR | Difference |')
